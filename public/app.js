@@ -4,7 +4,19 @@ const state = { page: 1, limit: 10, sort: 'created_at', order: 'desc', search: '
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// 'server' = Node/SQLite backend (npm start); 'local' = browser storage (static hosting such as GitHub Pages)
+let mode = 'server';
+
+async function detectMode() {
+  try {
+    const res = await fetch('/api/meta', { headers: { Accept: 'application/json' } });
+    if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) return 'server';
+  } catch {}
+  return 'local';
+}
+
 async function api(path, opts = {}) {
+  if (mode === 'local') return window.LocalApi.handle(path, opts);
   const res = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...opts });
   if (res.status === 204) return null;
   const body = await res.json().catch(() => ({}));
@@ -202,6 +214,16 @@ $('#next').addEventListener('click', () => { state.page++; loadStaff(); });
 
 // ---------- Init ----------
 (async () => {
+  mode = await detectMode();
+  if (mode === 'local') {
+    $('#demoBanner').hidden = false;
+    $('#resetDemo').addEventListener('click', () => {
+      window.LocalApi.reset();
+      state.page = 1;
+      refresh();
+      toast('Demo data reset');
+    });
+  }
   const { departments, statuses } = await api('/meta');
   const opts = (arr) => arr.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
   $('#filterDept').insertAdjacentHTML('beforeend', opts(departments));

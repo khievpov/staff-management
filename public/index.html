@@ -19,6 +19,11 @@
 </header>
 
 <main>
+  <div class="demo-banner" id="demoBanner" hidden>
+    <span><strong>Demo mode:</strong> no server is connected, so records are saved in this browser only.</span>
+    <button class="btn sm" id="resetDemo" type="button">Reset demo data</button>
+  </div>
+
   <section class="stats" id="stats" aria-label="Summary"></section>
 
   <section class="panel">
@@ -114,6 +119,7 @@
 </dialog>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="local-api.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
