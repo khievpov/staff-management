@@ -1,0 +1,10 @@
+{
+  "name": "staff-management-system",
+  "version": "1.0.0",
+  "description": "Staff Management System with full CRUD (Node.js + SQLite, zero dependencies)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js"
+  },
+  "engines": { "node": ">=22.5" }
+}

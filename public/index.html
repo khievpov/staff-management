@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">SM</span>
+    <div>
+      <h1>Staff Management</h1>
+      <p class="muted">Create, view, update and remove staff records</p>
+    </div>
+  </div>
+  <button class="btn primary" id="addBtn">+ Add staff</button>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search name, email, ID, position…" aria-label="Search">
+      <select id="filterDept" aria-label="Filter by department"><option value="">All departments</option></select>
+      <select id="filterStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+      <select id="pageSize" aria-label="Rows per page">
+        <option value="5">5 / page</option><option value="10" selected>10 / page</option><option value="25">25 / page</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="employee_id">ID</th>
+            <th data-sort="first_name">Name</th>
+            <th data-sort="department">Department</th>
+            <th data-sort="position">Position</th>
+            <th data-sort="salary" class="num">Salary</th>
+            <th data-sort="hire_date">Hired</th>
+            <th data-sort="status">Status</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No staff match your filters.</div>
+    </div>
+
+    <div class="pager">
+      <span class="muted" id="pageInfo"></span>
+      <div>
+        <button class="btn" id="prev">‹ Prev</button>
+        <button class="btn" id="next">Next ›</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Create / Edit dialog -->
+<dialog id="formDialog">
+  <form id="staffForm" novalidate>
+    <h2 id="formTitle">Add staff</h2>
+    <div class="grid">
+      <label>Employee ID*<input name="employee_id" maxlength="20" placeholder="EMP-0009"><small class="err"></small></label>
+      <label>Status
+        <select name="status"></select><small class="err"></small>
+      </label>
+      <label>First name*<input name="first_name" maxlength="50"><small class="err"></small></label>
+      <label>Last name*<input name="last_name" maxlength="50"><small class="err"></small></label>
+      <label>Email*<input name="email" type="email"><small class="err"></small></label>
+      <label>Phone<input name="phone" type="tel"><small class="err"></small></label>
+      <label>Department*<select name="department"></select><small class="err"></small></label>
+      <label>Position*<input name="position" maxlength="80"><small class="err"></small></label>
+      <label>Monthly salary (USD)*<input name="salary" type="number" min="0" step="0.01"><small class="err"></small></label>
+      <label>Hire date*<input name="hire_date" type="date"><small class="err"></small></label>
+    </div>
+    <p class="err form-err" id="formErr"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="saveBtn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- View dialog -->
+<dialog id="viewDialog">
+  <div class="view">
+    <div class="view-head">
+      <span class="avatar lg" id="viewAvatar"></span>
+      <div><h2 id="viewName"></h2><p class="muted" id="viewRole"></p></div>
+    </div>
+    <dl id="viewBody"></dl>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-close>Close</button>
+      <button type="button" class="btn primary" id="viewEdit">Edit</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Delete confirm -->
+<dialog id="confirmDialog">
+  <div class="confirm">
+    <h2>Delete staff member?</h2>
+    <p id="confirmText"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="button" class="btn danger" id="confirmDelete">Delete</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

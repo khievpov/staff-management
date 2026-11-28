@@ -1,0 +1,6 @@
+node_modules/
+staff.db
+*.db-journal
+.DS_Store
+.env
+.claude/
